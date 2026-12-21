@@ -21,14 +21,14 @@ struct RasterResult {
     area2:          i64  = 0,
 }
 
-fn raster_diagnostic(rc: i64) -> const u8[:] {
+inline fn raster_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_canvas_size"; }
     if rc == 2 { return "degenerate_zero_area_triangle"; }
     return "unknown_error";
 }
 
-fn raster_path(req: RasterTriangle&) -> RasterResult {
+inline fn raster_path(req: RasterTriangle&) -> RasterResult {
     if req.width <= 0 || req.height <= 0 || req.width > 64 || req.height > 64 {
         return RasterResult { ok: false, rc: 1, .. };
     }

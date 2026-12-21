@@ -2,11 +2,11 @@ namespace vector_raster_core;
 
 import std;
 
-fn edge_fn(ax: i64, ay: i64, bx: i64, by: i64, px: i64, py: i64) -> i64 {
+inline fn edge_fn(ax: i64, ay: i64, bx: i64, by: i64, px: i64, py: i64) -> i64 {
     return (px - ax) * (by - ay) - (py - ay) * (bx - ax);
 }
 
-fn raster_triangle(w: i64, h: i64, x0: i64, y0: i64, x1: i64, y1: i64, x2: i64, y2: i64) -> i64 {
+inline fn raster_triangle(w: i64, h: i64, x0: i64, y0: i64, x1: i64, y1: i64, x2: i64, y2: i64) -> i64 {
     let area2 = edge_fn(x0, y0, x1, y1, x2, y2);
     var covered: i64 = 0;
     for y in 0..h {
